@@ -2,6 +2,12 @@
 
 End-to-end flight data platform on Databricks: Spark Declarative Pipeline (bronze→silver→gold), AI/BI dashboard, Genie agent, and ML flight-phase model over 695M OpenSky ADS-B state vectors.
 
+## The dashboard
+
+![OpenSky Flights dashboard](dashboard.png)
+
+*The published AI/BI dashboard: total state vectors / tracked aircraft / average velocity KPIs, the altitude and hourly-volume distributions, and a live map of the latest position of every tracked aircraft, colored by speed.*
+
 ## What this project does
 
 One full UTC day (2026-03-01) of OpenSky ADS-B state vectors — 695,706,186 records from 54,093 aircraft — is cleaned, governed, and served through a medallion architecture:
