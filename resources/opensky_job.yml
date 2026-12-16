@@ -1,0 +1,29 @@
+# OpenSky Cleaning Job as a bundle resource. Mirrors the live job created in
+# step 6 (id 929023768684399): pipeline refresh task, then the gold-layer
+# validation notebook task, scheduled daily at 06:00 UTC.
+#
+# The validation notebook lives in the pipeline project's explorations/
+# folder (opensky_cleaning_pipeline_bc42d653/explorations/gold_layer_data_checks)
+# and is referenced in place; move it under src/ and set source: FILE to
+# bundle it too.
+resources:
+  jobs:
+    opensky_cleaning_job:
+      name: OpenSky Cleaning Job
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: UTC
+        pause_status: UNPAUSED
+      max_concurrent_runs: 1
+      queue:
+        enabled: true
+      tasks:
+        - task_key: clean_state_vectors
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.opensky_cleaning_pipeline.id}
+        - task_key: validate_gold
+          depends_on:
+            - task_key: clean_state_vectors
+          notebook_task:
+            notebook_path: /Users/tejasshingade01@outlook.com/opensky_cleaning_pipeline_bc42d653/explorations/gold_layer_data_checks
+            source: WORKSPACE

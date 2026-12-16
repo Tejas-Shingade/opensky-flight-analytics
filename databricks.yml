@@ -1,0 +1,25 @@
+# OpenSky Declarative Automation Bundle (DSDE-Genie-Tutorial step 7)
+#
+# Version-controlled bundle of the OpenSky cleaning assets:
+#   - resources/opensky_pipeline.yml -> OpenSky Cleaning Pipeline
+#     (Spark Declarative Pipeline: bronze -> silver -> per-region gold)
+#   - resources/opensky_job.yml      -> OpenSky Cleaning Job
+#     (multi-task Lakeflow Job: pipeline refresh + gold-layer validation)
+#   - src/transformations/**         -> the pipeline's Python source
+#
+# Deploy with:
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+# (In development mode, deployed resource names get a [dev <user>] prefix so
+# they don't collide with the live pipeline/job created in steps 5-6.)
+bundle:
+  name: opensky
+
+include:
+  - resources/*.yml
+
+targets:
+  dev:
+    mode: development
+    workspace:
+      host: dbc-afe58c11-633c.cloud.databricks.com

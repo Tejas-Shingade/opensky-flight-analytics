@@ -1,0 +1,17 @@
+# OpenSky Cleaning Pipeline as a bundle resource. Mirrors the live pipeline
+# created in step 5 (id 63c3e159-4a4e-4f5b-9783-008bee1f4bc4): publishes to
+# workspace.default, serverless + Photon, triggered (not continuous), source
+# from src/transformations/**.
+resources:
+  pipelines:
+    opensky_cleaning_pipeline:
+      name: OpenSky Cleaning Pipeline
+      catalog: workspace
+      schema: default
+      serverless: true
+      photon: true
+      continuous: false
+      channel: CURRENT
+      libraries:
+        - glob:
+            include: ../src/transformations/**
